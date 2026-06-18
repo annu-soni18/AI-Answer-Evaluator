@@ -1,6 +1,7 @@
 
 import sys
 import os
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import streamlit as st
@@ -12,6 +13,7 @@ from database.db import (
     get_evaluation_details, update_marks
 )
 from pipeline.graph import run_evaluation_pipeline
+from utils.helpers import grade, score_color, name_from_file, save_temp
 
 st.set_page_config(
     page_title="Answer Evaluator",
@@ -79,27 +81,27 @@ st.markdown("""
 create_tables()
 
 # ── Helpers ───────────────────────────────────────────────────────────
-def save_temp(f):
-    ext = "." + f.name.split(".")[-1].lower()
-    with tempfile.NamedTemporaryFile(delete=False, suffix=ext) as t:
-        t.write(f.read())
-        return t.name
+# def save_temp(f):
+#     ext = "." + f.name.split(".")[-1].lower()
+#     with tempfile.NamedTemporaryFile(delete=False, suffix=ext) as t:
+#         t.write(f.read())
+#         return t.name
 
-def name_from_file(filename):
-    n = filename.rsplit(".", 1)[0]
-    return n.replace("_", " ").replace("-", " ").strip().title()
+# def name_from_file(filename):
+#     n = filename.rsplit(".", 1)[0]
+#     return n.replace("_", " ").replace("-", " ").strip().title()
 
-def grade(pct):
-    if pct >= 75: return "A"
-    if pct >= 60: return "B"
-    if pct >= 45: return "C"
-    if pct >= 35: return "D"
-    return "F"
+# def grade(pct):
+#     if pct >= 75: return "A"
+#     if pct >= 60: return "B"
+#     if pct >= 45: return "C"
+#     if pct >= 35: return "D"
+#     return "F"
 
-def score_color(pct):
-    if pct >= 60: return "#4ade80"
-    if pct >= 40: return "#facc15"
-    return "#f87171"
+# def score_color(pct):
+#     if pct >= 60: return "#4ade80"
+#     if pct >= 40: return "#facc15"
+#     return "#f87171"
 
 # ── Header ────────────────────────────────────────────────────────────
 st.markdown("<div style='height:5px'></div>", unsafe_allow_html=True)

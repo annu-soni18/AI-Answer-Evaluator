@@ -2,6 +2,8 @@
 # Reads question paper + answer sheet via Groq Vision
 # Handles: JPG, PNG, PDF, WEBP
 # Handles: answers written in random order, only question numbers
+from utils.helpers import encode_image
+
 
 import os
 import json
@@ -11,42 +13,41 @@ from dotenv import load_dotenv
 from PIL import Image
 import io
 
-
 load_dotenv()
 
 
-def encode_image(image_path: str) -> tuple:
-    """
-    Convert any image format to JPEG base64.
-    Groq Vision works best with JPEG.
-    Handles: jpg, jpeg, png, webp, pdf (first page)
-    """
-    ext = image_path.lower().split(".")[-1]
+# def encode_image(image_path: str) -> tuple:
+#     """
+#     Convert any image format to JPEG base64.
+#     Groq Vision works best with JPEG.
+#     Handles: jpg, jpeg, png, webp, pdf (first page)
+#     """
+#     ext = image_path.lower().split(".")[-1]
 
-    if ext == "pdf":
-        # Convert PDF first page to image
-        try:
-            import fitz  # PyMuPDF
-            doc  = fitz.open(image_path)
-            page = doc[0]
-            pix  = page.get_pixmap(dpi=200)
-            img_bytes = pix.tobytes("jpeg")
-            doc.close()
-        except ImportError:
-            raise Exception(
-                "PDF support needs PyMuPDF. Run: pip install pymupdf"
-            )
-    else:
-        # Open image and convert to JPEG
-        with Image.open(image_path) as img:
-            if img.mode != "RGB":
-                img = img.convert("RGB")
-            buffer = io.BytesIO()
-            img.save(buffer, format="JPEG", quality=95)
-            img_bytes = buffer.getvalue()
+#     if ext == "pdf":
+#         # Convert PDF first page to image
+#         try:
+#             import fitz  # PyMuPDF
+#             doc  = fitz.open(image_path)
+#             page = doc[0]
+#             pix  = page.get_pixmap(dpi=200)
+#             img_bytes = pix.tobytes("jpeg")
+#             doc.close()
+#         except ImportError:
+#             raise Exception(
+#                 "PDF support needs PyMuPDF. Run: pip install pymupdf"
+#             )
+#     else:
+#         # Open image and convert to JPEG
+#         with Image.open(image_path) as img:
+#             if img.mode != "RGB":
+#                 img = img.convert("RGB")
+#             buffer = io.BytesIO()
+#             img.save(buffer, format="JPEG", quality=95)
+#             img_bytes = buffer.getvalue()
 
-    b64 = base64.b64encode(img_bytes).decode("utf-8")
-    return b64, "image/jpeg"
+#     b64 = base64.b64encode(img_bytes).decode("utf-8")
+#     return b64, "image/jpeg"
 
 
 def call_groq_vision(prompt: str, image_base64: str,

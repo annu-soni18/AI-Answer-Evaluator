@@ -1,22 +1,23 @@
 # pipeline/ideal_ans_node.py
 # Generates ideal answer for each question via Groq
-
+from utils.helpers import get_word_limit
 import os
 import time
 import requests
 from dotenv import load_dotenv
 
+
 load_dotenv()
 
 
-def get_word_limit(max_marks: int) -> str:
-    """Word limit based on marks — so ideal answer matches expected length."""
-    if max_marks <= 3:    return "50-80 words"
-    elif max_marks <= 6:  return "100-150 words"
-    elif max_marks <= 10: return "150-200 words"
-    elif max_marks <= 15: return "200-250 words"
-    elif max_marks <= 30: return "300-400 words"
-    else:                 return "400-500 words"
+# def get_word_limit(max_marks: int) -> str:
+#     """Word limit based on marks — so ideal answer matches expected length."""
+#     if max_marks <= 3:    return "50-80 words"
+#     elif max_marks <= 6:  return "100-150 words"
+#     elif max_marks <= 10: return "150-200 words"
+#     elif max_marks <= 15: return "200-250 words"
+#     elif max_marks <= 30: return "300-400 words"
+#     else:                 return "400-500 words"
 
 
 def generate_ideal_answer(question: str, max_marks: int) -> str:
