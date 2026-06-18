@@ -1,4 +1,4 @@
-# training/train_model.py
+
 # Loads features.csv → trains RF model → saves scorer_model.pkl
 
 import os
