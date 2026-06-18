@@ -17,54 +17,6 @@ load_dotenv()
 
 MODEL_PATH = "data/models/scorer_model.pkl"
 
-# FEATURE_NAMES = [
-#     "student_ideal_sim", "student_question_sim",
-#     "ideal_question_sim", "combined_alignment",
-#     "ideal_kw_coverage", "question_kw_coverage",
-#     "keywords_missed", "bigram_student_ideal",
-#     "bigram_student_question", "unique_words_ratio",
-#     "originality_score"
-# ]
-
-
-# ── Feature extraction (same as training) ────────────────────────────
-# def extract_keywords(text: str) -> set:
-#     stopwords = {
-#         "that","this","with","from","they","have","been","were",
-#         "will","their","about","which","when","also","more","some",
-#         "such","than","then","them","these","into","your","what"
-#     }
-#     words = re.findall(r'\b[a-zA-Z]{4,}\b', text.lower())
-#     return set(w for w in words if w not in stopwords)
-
-
-# def tfidf_sim(text1: str, text2: str, ngram: tuple = (1,1)) -> float:
-#     try:
-#         vec    = TfidfVectorizer(ngram_range=ngram)
-#         matrix = vec.fit_transform([text1, text2])
-#         return float(cosine_similarity(matrix[0:1], matrix[1:2])[0][0])
-#     except:
-#         return 0.0
-
-
-# def extract_features(question: str, ideal: str, student: str) -> list:
-#     q, i, s = question, ideal, student
-#     f1  = tfidf_sim(s, i, (1,1))
-#     f2  = tfidf_sim(s, q, (1,1))
-#     f3  = tfidf_sim(i, q, (1,1))
-#     f4  = (f1 + f2) / 2
-#     i_kw = extract_keywords(i)
-#     s_kw = extract_keywords(s)
-#     q_kw = extract_keywords(q)
-#     f5  = len(s_kw & i_kw) / max(len(i_kw), 1)
-#     f6  = len(s_kw & q_kw) / max(len(q_kw), 1)
-#     f7  = len(i_kw - s_kw)  / max(len(i_kw), 1)
-#     f8  = tfidf_sim(s, i, (2,2))
-#     f9  = tfidf_sim(s, q, (2,2))
-#     s_words = s.lower().split()
-#     f10 = len(set(s_words)) / max(len(s_words), 1)
-#     f11 = len(s_kw - i_kw - q_kw) / max(len(s_kw), 1)
-#     return [f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,f11]
 
 
 # ── ML Model scorer ───────────────────────────────────────────────────
