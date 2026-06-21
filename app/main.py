@@ -87,12 +87,7 @@ st.markdown("<div style='height:5px'></div>", unsafe_allow_html=True)
 
 st.markdown("""
 <div style='text-align:center; margin-bottom:40px;'>
- <div style='font-size:12px; font-weight:700; letter-spacing:4px;
-                text-transform:uppercase; color:#4f8ef7; margin-bottom:14px;'>
-        AI POWERED
-    </div>
-    <div style='font-size:40px; font-weight:800; color:#ffffff;
-                letter-spacing:-1.5px; line-height:0; margin-bottom:30px;'>
+    <div style='font-size:40px; font-weight:800; color:#ffffff; letter-spacing:-1.5px; line-height:1.0; margin-bottom:30px;'>
         Answer Evaluator
     </div>
     <div style='font-size:17px; color:#555555; line-height:1.7;'>
