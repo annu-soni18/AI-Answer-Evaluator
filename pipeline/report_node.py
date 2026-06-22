@@ -146,7 +146,7 @@ def generate_report(results: list, student_name: str = "Student",
     return output_path
 
 
-# ── Test ──────────────────────────────────────────────────────────────
+# ── Test ────────────────────────────────────────────────────
 if __name__ == "__main__":
     test_results = [
         {
