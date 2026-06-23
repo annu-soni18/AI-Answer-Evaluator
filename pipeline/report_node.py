@@ -1,5 +1,5 @@
 # pipeline/report_node.py
-# Generates PDF evaluation report using ReportLab
+# Generates PDF evaluation report using ReportLa
 
 import os
 from datetime import datetime
